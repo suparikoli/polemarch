@@ -6,6 +6,7 @@ authors = [
 description = "All customizations needed for polemarch"
 requires-python = ">=3.10"
 readme = "README.md"
+license = {text = "Mithtech Proprietary - see license.txt"}
 dynamic = ["version"]
 dependencies = [
     # "frappe~=15.0.0" # Installed and managed by bench.

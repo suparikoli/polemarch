@@ -1,21 +1,26 @@
-MIT License
+Mithtech Proprietary Software License
+Copyright (c) 2026 Mithtech. All rights reserved.
 
-Copyright (c) [year] [fullname]
+This software and its source code ("the Software") are the confidential and
+proprietary property of Mithtech. The Software is licensed, not sold.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Subject to a valid written agreement with Mithtech, Licensee is granted a
+non-exclusive, non-transferable, revocable right to install and run the Software
+on servers Licensee owns or controls, solely for Licensee's internal business
+use.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Licensee shall NOT, in whole or in part: (a) copy, distribute, sublicense,
+rent, lease, or make the Software available to any third party; (b) modify,
+adapt, translate, or create derivative works of the Software; (c) reverse
+engineer, decompile, disassemble, de-obfuscate, or otherwise attempt to derive
+the source code or underlying logic of any obfuscated or compiled component;
+(d) remove or alter any proprietary notices; or (e) use the Software beyond the
+scope, term, or user/site count stated in the governing agreement.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. IN NO EVENT
+SHALL MITHTECH BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING
+FROM THE SOFTWARE OR ITS USE.
+
+Components that interface with third-party software licensed under the GNU
+General Public License are distributed separately under their own terms; this
+license governs only the Mithtech proprietary components.
