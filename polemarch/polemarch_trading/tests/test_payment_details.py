@@ -155,3 +155,43 @@ class TestPaymentDetails(IntegrationTestCase):
         self.sale.reload()
         self.sale.cancel()
         self.assertEqual(len(frappe.get_doc("Security Sale", self.sale.name).payment_details), 1)
+
+    def real_wallet_txn(self):
+        from framith_wallet import wallet as w
+        settings = w.wallet_settings(base.CO)
+        if not settings.get("enable_customer_wallet") or not settings.get("wallet_liability_account"):
+            self.skipTest("customer wallets are off on this site")
+        wallet = w.ensure_wallet(self.sale.party, base.CO)
+        return w.apply_delta(wallet, "Deposit", "Credit", 7, idempotency_key=frappe.generate_hash(length=12))
+
+    def test_shared_wallet_entry_warns_but_saves(self):
+        name = self.real_wallet_txn()
+        self.rows({"step": "Paid in", "wallet_transaction": name})
+        other = base._sell(1, 120, "Stock in Trade", "2026-10-18")
+        other = frappe.get_doc("Security Sale", other.name)
+        other.append("payment_details", {"step": "Paid in", "wallet_transaction": name})
+        frappe.clear_messages()
+        other.save()
+        self.assertIn(self.sale.name, str(frappe.get_message_log()))
+
+    def test_linked_wallet_entry_is_released_on_cancel(self):
+        name = self.real_wallet_txn()
+        self.rows({"step": "Paid in", "wallet_transaction": name})
+        doc = frappe.get_doc("Wallet Transaction", name)
+        pd.release_links_on_cancel(doc)
+        self.assertIn(pd.DOCTYPE, doc.ignore_linked_doctypes)
+        self.sale.reload()
+        self.assertFalse(self.sale.payment_details[0].wallet_transaction)
+        self.assertIn(name, self.sale.payment_details[0].note)
+
+    def test_roles(self):
+        self.rows({"step": "Paid in", "amount_in": 1})
+        for role, can in (("Accounts Manager", 1), ("Polemarch Trader", 1), ("Polemarch Settlement Officer", 0),
+                          ("Polemarch Compliance Officer", 0), ("Accounts User", 0)):
+            email = f"pd-{frappe.scrub(role)}@example.com"
+            if not frappe.db.exists("User", email):
+                frappe.get_doc({"doctype": "User", "email": email, "first_name": role, "send_welcome_email": 0,
+                                "roles": [{"role": role}]}).insert()
+            doc = frappe.get_doc("Security Sale", self.sale.name)
+            self.assertEqual(bool(doc.has_permission("write", user=email)), bool(can), role)
+            self.assertTrue(doc.has_permission("read", user=email), role)

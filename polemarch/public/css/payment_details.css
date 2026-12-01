@@ -5,3 +5,22 @@
 .pd-details input[type="checkbox"]:not(:checked) { outline: 1px solid var(--td-edge-strong); box-shadow: var(--td-field-well); }
 .pd-details :focus-visible { outline: 2px solid var(--td-focus); outline-offset: 2px; }
 .pd-details .pd-totals { color: var(--td-ink); font-weight: 700; font-variant-numeric: tabular-nums; padding: 12px 4px; }
+/* Phone: each row is a card, so nothing scrolls sideways. */
+@media (max-width: 600px) {
+  .pd-details .grid-heading-row { display: none; }
+  .pd-details :is(.form-grid, .grid-body, .rows, .grid-row) { min-width: 0 !important; width: 100% !important; overflow-x: hidden; }
+  .pd-details .rows .data-row { display: grid !important; grid-template-columns: 36px 1fr 1fr 44px; height: auto !important; min-height: 44px; padding: 8px 0; gap: 2px 4px; }
+  .pd-details .rows .data-row > * { width: auto !important; max-width: none !important; min-width: 0 !important; flex: none !important; border: 0 !important; height: auto !important; padding: 2px 4px !important; position: static !important; }
+  .pd-details .rows .data-row > .row-index { display: none; }
+  .pd-details .rows .data-row > .row-check { grid-area: 1 / 1; }
+  .pd-details .rows .data-row > [data-fieldname="step"] { grid-area: 1 / 2; font-weight: 600; }
+  .pd-details .rows .data-row > [data-fieldname="row_date"] { grid-area: 1 / 3; text-align: right; }
+  .pd-details .rows .data-row > [data-fieldname="reference"] { grid-area: 2 / 2 / 3 / 4; overflow-wrap: anywhere; }
+  .pd-details .rows .data-row > [data-fieldname="amount_in"] { grid-area: 3 / 2; }
+  .pd-details .rows .data-row > [data-fieldname="amount_out"] { grid-area: 3 / 3; }
+  .pd-details .rows .data-row > [data-fieldname="print_row"] { grid-area: 3 / 4; }
+  .pd-details .rows .data-row > .col:last-child { grid-area: 1 / 4; }
+  .pd-details .rows .data-row > [data-fieldname="amount_in"]::before { content: "In "; color: var(--td-ink-2); }
+  .pd-details .rows .data-row > [data-fieldname="amount_out"]::before { content: "Out "; color: var(--td-ink-2); }
+  .pd-details .rows .data-row > [data-fieldname="print_row"]::before { content: "Print"; display: block; font-size: 11px; color: var(--td-ink-2); }
+}
