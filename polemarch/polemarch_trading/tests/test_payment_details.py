@@ -92,6 +92,23 @@ class TestPaymentDetails(IntegrationTestCase):
         r = self.sale.payment_details[0]
         self.assertEqual((r.step, r.amount_in, r.amount_out, r.reference, str(r.row_date)), ("Paid in", 6000, 0, "628814453851", "2026-10-15"))
 
+    def test_adjustment_step_can_be_named_but_not_its_amount(self):
+        for direction, kind, step, want in (
+            ("Debit", "Adjustment", "Order debit", "Order debit"), ("Debit", "Adjustment", "Paid in", "Adjustment"),
+            ("Credit", "Adjustment", "Reversal", "Reversal"), ("Credit", "Adjustment", "Order debit", "Adjustment"),
+            ("Debit", "Fee", "Order debit", "Fee"), ("Credit", "Deposit", "Reversal", "Paid in"),
+        ):
+            t = self.wallet(self.sale.party, direction=direction, kind=kind, amount=14964.95)
+            self.check(t, {"step": step, "wallet_transaction": t.name, "amount_in": 1, "amount_out": 1})
+            r = self.sale.payment_details[0]
+            self.assertEqual((r.step, r.amount_in, r.amount_out), (want, *((14964.95, 0) if direction == "Credit" else (0, 14964.95))))
+
+    def test_order_number_kept_when_the_wallet_has_no_reference(self):
+        t = self.wallet(self.sale.party, direction="Debit", kind="Adjustment")
+        t.cashfree_reference = None
+        self.check(t, {"step": "Order debit", "wallet_transaction": t.name, "reference": "#40"})
+        self.assertEqual(self.sale.payment_details[0].reference, "#40")
+
     def test_wallet_row_of_another_customer_or_repeated(self):
         t = self.wallet("Someone else")
         self.assertRaises(frappe.ValidationError, self.check, t, {"step": "Paid in", "wallet_transaction": t.name})

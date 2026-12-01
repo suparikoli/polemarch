@@ -18,6 +18,9 @@ STEP_FOR = {
     "Deposit": "Paid in", "Fee": "Fee", "Fee Refund": "Fee refund",
     "Buy Settlement": "Order debit", "Reversal": "Reversal",
 }
+# The wallet calls many different movements "Adjustment", so the step (never the
+# amount) may be named by hand on those rows, in the direction it really moved.
+ADJUSTMENT_STEPS = {"Credit": ("Adjustment", "Reversal"), "Debit": ("Adjustment", "Order debit")}
 # Our own document numbers must not reach a customer.
 INTERNAL = re.compile(r"\b(ACC-[A-Z]+-\d|POL-(?!SS-)[A-Z]+-\d|IBL-[A-Z]*\d)", re.I)
 
@@ -61,7 +64,10 @@ def validate(doc):
             txn = txns.get(r.wallet_transaction)
             if not txn or txn.customer != customer:
                 frappe.throw(at + _("Wallet Transaction {0} does not belong to this customer.").format(r.wallet_transaction))
+            named = r.step
             r.update({k: v for k, v in row_from_wallet(txn).items() if not (k == "reference" and not v)})
+            if txn.txn_type == "Adjustment" and named in ADJUSTMENT_STEPS[txn.direction]:
+                r.step = named
         if flt(r.amount_in) < 0 or flt(r.amount_out) < 0:
             frappe.throw(at + _("an amount cannot be negative."))
         has_in, has_out = bool(flt(r.amount_in)), bool(flt(r.amount_out))
