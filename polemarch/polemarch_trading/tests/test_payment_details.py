@@ -76,7 +76,7 @@ class TestPaymentDetails(IntegrationTestCase):
 
     def wallet(self, customer, name="POL-WT-T-1", direction="Credit", kind="Deposit", amount=6000):
         return frappe._dict(name=name, customer=customer, amount=amount, direction=direction, txn_type=kind,
-                            posting_datetime="2026-10-15 15:00:00", is_cancelled=0, cashfree_reference="628814453851")
+                            posting_datetime="2026-10-15 15:00:00", is_cancelled=0, external_reference="628814453851" if kind == "Deposit" else "cart_01M5", cashfree_reference="6749549967")
 
     def check(self, txn, *rows):
         self.sale.set("payment_details", [])
@@ -105,7 +105,6 @@ class TestPaymentDetails(IntegrationTestCase):
 
     def test_order_number_kept_when_the_wallet_has_no_reference(self):
         t = self.wallet(self.sale.party, direction="Debit", kind="Adjustment")
-        t.cashfree_reference = None
         self.check(t, {"step": "Order debit", "wallet_transaction": t.name, "reference": "#40"})
         self.assertEqual(self.sale.payment_details[0].reference, "#40")
 

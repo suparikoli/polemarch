@@ -27,8 +27,8 @@ INTERNAL = re.compile(r"\b(ACC-[A-Z]+-\d|POL-(?!SS-)[A-Z]+-\d|IBL-[A-Z]*\d)", re
 
 def _wallet_fields():
     fields = ["name", "customer", "amount", "direction", "txn_type", "posting_datetime", "is_cancelled"]
-    if frappe.get_meta("Wallet Transaction").has_field("cashfree_reference"):
-        fields.append("cashfree_reference")
+    if frappe.get_meta("Wallet Transaction").has_field("external_reference"):
+        fields.append("external_reference")
     return fields
 
 
@@ -38,7 +38,9 @@ def row_from_wallet(txn) -> dict:
     return {
         "row_date": getdate(txn.posting_datetime),
         "step": STEP_FOR.get(txn.txn_type, "Adjustment"),
-        "reference": txn.get("cashfree_reference") or None,
+        # Only a deposit's external reference is a bank UTR; on other rows it can
+        # be a cart id, and Cashfree's own id means nothing to the customer.
+        "reference": (txn.get("external_reference") if txn.txn_type == "Deposit" else None) or None,
         "amount_in": amount if credit else 0,
         "amount_out": 0 if credit else amount,
         "wallet_transaction": txn.name,
