@@ -1,0 +1,7 @@
+/* Payment Details on Security Sale. TonalDepth tokens only, this section only. */
+@import url("/assets/polemarch/css/td_tokens.css");
+.pd-details .form-grid { background: var(--td-surface); color: var(--td-ink); border: 0; border-radius: 14px; box-shadow: var(--td-float); }
+.pd-details :is(.grid-footer, .grid-buttons) :is(.btn, .es-button) { min-height: 44px; border: 0; border-radius: 12px; background: var(--td-surface); color: var(--td-ink); box-shadow: var(--td-btn-rest); }
+.pd-details input[type="checkbox"]:not(:checked) { outline: 1px solid var(--td-edge-strong); box-shadow: var(--td-field-well); }
+.pd-details :focus-visible { outline: 2px solid var(--td-focus); outline-offset: 2px; }
+.pd-details .pd-totals { color: var(--td-ink); font-weight: 700; font-variant-numeric: tabular-nums; padding: 12px 4px; }

@@ -1,0 +1,115 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-01 00:00:00",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "row_date",
+  "step",
+  "reference",
+  "amount_in",
+  "amount_out",
+  "print_row",
+  "column_break_1",
+  "wallet_transaction",
+  "journal_entry",
+  "note"
+ ],
+ "fields": [
+  {
+   "fieldname": "row_date",
+   "fieldtype": "Date",
+   "label": "Date",
+   "allow_on_submit": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "step",
+   "fieldtype": "Select",
+   "label": "Step",
+   "allow_on_submit": 1,
+   "options": "Paid in\nFee\nFee refund\nOrder debit\nReversal\nAdjustment\nBrought in\nBank receipt\nNote",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "reference",
+   "fieldtype": "Data",
+   "label": "Reference",
+   "allow_on_submit": 1,
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "UTR or order number, as the customer knows it. Never our own document numbers."
+  },
+  {
+   "fieldname": "amount_in",
+   "fieldtype": "Currency",
+   "label": "In",
+   "allow_on_submit": 1,
+   "options": "INR",
+   "in_list_view": 1,
+   "columns": 2,
+   "non_negative": 1
+  },
+  {
+   "fieldname": "amount_out",
+   "fieldtype": "Currency",
+   "label": "Out",
+   "allow_on_submit": 1,
+   "options": "INR",
+   "in_list_view": 1,
+   "columns": 2,
+   "non_negative": 1
+  },
+  {
+   "fieldname": "print_row",
+   "fieldtype": "Check",
+   "label": "Print",
+   "allow_on_submit": 1,
+   "default": "1",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "wallet_transaction",
+   "fieldtype": "Link",
+   "label": "Wallet Transaction",
+   "allow_on_submit": 1,
+   "options": "Wallet Transaction",
+   "description": "Sets the amount, date and reference of this row."
+  },
+  {
+   "fieldname": "journal_entry",
+   "fieldtype": "Link",
+   "label": "Journal Entry",
+   "allow_on_submit": 1,
+   "options": "Journal Entry"
+  },
+  {
+   "fieldname": "note",
+   "fieldtype": "Small Text",
+   "label": "Note",
+   "allow_on_submit": 1,
+   "description": "Printed only on a Note row."
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-01 10:40:00.000000",
+ "modified_by": "Administrator",
+ "module": "Polemarch Trading",
+ "name": "Security Payment Detail",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

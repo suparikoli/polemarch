@@ -38,6 +38,9 @@
   "section_payments",
   "payment_type",
   "payments",
+  "section_payment_details",
+  "print_payment_details",
+  "payment_details",
   "section_refs",
   "investment_disposal_ref",
   "revenue_journal_entry_ref",
@@ -249,6 +252,28 @@
    "options": "Security Payment",
    "allow_on_submit": 1,
    "no_copy": 1
+  },
+  {
+   "fieldname": "section_payment_details",
+   "fieldtype": "Section Break",
+   "label": "Payment Details"
+  },
+  {
+   "fieldname": "print_payment_details",
+   "fieldtype": "Check",
+   "label": "Print on Deal Note",
+   "default": "0",
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "payment_details",
+   "fieldtype": "Table",
+   "label": "Payment Details",
+   "options": "Security Payment Detail",
+   "allow_on_submit": 1,
+   "no_copy": 1,
+   "description": "How the money moved, step by step. Descriptive only: no ledger or wallet effect."
   },
   {
    "fieldname": "section_refs",

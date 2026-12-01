@@ -69,6 +69,10 @@ doc_events = {
         "on_update":    "polemarch.polemarch_trading.holdings_cache.on_investment_holding_change",
         "on_trash":     "polemarch.polemarch_trading.holdings_cache.on_investment_holding_change",
     },
+    # Payment Details rows describe a payment; their links never stop the
+    # linked entry from being cancelled.
+    "Journal Entry": {"on_cancel": "polemarch.polemarch_trading.payment_details.release_links_on_cancel"},
+    "Wallet Transaction": {"on_cancel": "polemarch.polemarch_trading.payment_details.release_links_on_cancel"},
 }
 
 scheduler_events = {
