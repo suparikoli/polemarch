@@ -40,6 +40,7 @@ from polemarch.polemarch_trading.controller_helpers import (
     is_receivable_or_payable,
     resolve_account_by_name,
 )
+from polemarch.polemarch_trading import payment_details
 from polemarch.polemarch_trading.payment_lines import header_for, record_on_submit
 from polemarch.polemarch_trading.wallet_links import describe_trade, tag
 from framith_wallet.wallet import (
@@ -68,6 +69,7 @@ class SecuritySale(Document):
         self._default_accounts()
         self._validate_accounts_resolved()
         self._sync_legacy_fields()
+        payment_details.validate(self)
 
     def _default_transfer_date(self):
         # The demat transfer date; the books coordinator corrects it after
@@ -113,6 +115,7 @@ class SecuritySale(Document):
 
     def before_update_after_submit(self):
         self.payment_type = header_for(self.get("payments"), self.amount)
+        payment_details.validate(self)
 
     def before_cancel(self):
         # See Security Purchase.before_cancel — Frappe's check_links runs
