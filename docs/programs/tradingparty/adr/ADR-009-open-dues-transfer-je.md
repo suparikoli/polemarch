@@ -1,0 +1,6 @@
+# ADR-009: Open receivables move by one transfer JE per party
+Status: proposed (G1 rev 3). Owner chose this on 2026-12-12.
+- Decision: on cut-over, for each migrated party with an open Debtors balance, post one Journal Entry: DR Debtors (TradingParty), CR Debtors (old Customer), same amount, remark naming both. Past entries are untouched. The owner approves each JE before it is posted.
+- Scope on e16 (checked 2026-12-12): one migrated party, Dilip Kishorbhai Solanki (Polemarch group), owes Rs 1,58,499: credit sales POL-SS-2026-00018 (29 Jan 2026, Rs 31,000) and POL-SS-2026-00039 (9 Jun 2026, Rs 1,27,500), less Rs 1 (ACC-JV-2026-07973). The other three open balances (Impart International Rs 2,95,000, Splendax Global Rs 2,12,999, Risitex Rs 9,000) are Commercial-group Customers: not migrated, not touched.
+- Cross-check (2026-12-12): mithtech-books share-transactions-and-holdings-2026-12-02.xlsx agrees: Dilip is the only customer with an unpaid balance. The two other 'short' sales (Bojjagani Sampath Rs 23.45, AMARJITH PADMAN Rs 1,895.98) are Cashfree fees on wallet sales (R122), not money owed.
+- Consequences: from cut-over, statements and receipts run on TradingParty; the old Customer nets to zero.
